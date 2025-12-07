@@ -1,0 +1,139 @@
+/* Variáveis de Cores */
+:root {
+    --dark-bg: #1a1a1a;
+    --green-card: #00bfa5; /* Verde Menta / Teal */
+    --light-text: #ffffff;
+    --header-color: #f0f0f0;
+}
+
+/* Estilos Globais */
+body {
+    background-color: var(--dark-bg);
+    color: var(--light-text);
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Cabeçalho */
+.header {
+    width: 90%;
+    max-width: 1200px;
+    padding: 20px 0;
+    margin-bottom: 20px;
+}
+
+.header h1 {
+    font-size: 2.5em;
+    color: var(--header-color);
+}
+
+/* Layout Principal (Dashboard) */
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    width: 90%;
+    max-width: 1200px;
+    padding-bottom: 40px;
+}
+
+/* Responsividade: Ajusta o layout para telas menores */
+@media (max-width: 1024px) {
+    .dashboard {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+    .header {
+        text-align: center;
+    }
+}
+
+/* Estilo dos Blocos (Cards) */
+.card {
+    background-color: var(--green-card);
+    border-radius: 15px;
+    padding: 20px;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    /* Transição para a animação de hover */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    /* Estilos iniciais para a animação de entrada JS */
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+/* Estilo do Card ao Passar o Mouse (Animação de Hover) */
+.card:hover {
+    transform: translateY(-5px) scale(1.02); /* Leve levantamento e aumento */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7);
+}
+
+.content {
+    flex-grow: 1; /* Permite que o conteúdo ocupe o espaço central */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end; /* Alinha o conteúdo ao final do card, como na imagem */
+}
+
+.content img {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 10px;
+    background-color: rgba(255, 255, 255, 0.2); /* Fundo sutil para o "ícone" */
+    border-radius: 8px;
+    padding: 5px;
+}
+
+.content h2 {
+    font-size: 1.2em;
+    margin: 0;
+    color: var(--light-text);
+    font-weight: bold;
+}
+
+/* Ícone de Adição (canto superior direito) */
+.icon-add {
+    font-size: 1.5em;
+    font-weight: bold;
+    align-self: flex-end;
+    margin-bottom: 10px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Animação de entrada via JavaScript (classe 'is-visible') */
+.card.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+/* Ajustes de layout para simular a imagem onde alguns cards são maiores (opcional) */
+.card-manutencao, .card-noticias {
+    grid-column: span 1; /* Ocupa 1 coluna */
+}
