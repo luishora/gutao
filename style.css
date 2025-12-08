@@ -42,7 +42,7 @@ body {
     padding-bottom: 40px;
 }
 
-/* Responsividade: Ajusta o layout para telas menores */
+/* Responsividade */
 @media (max-width: 1024px) {
     .dashboard {
         grid-template-columns: repeat(3, 1fr);
@@ -59,9 +59,6 @@ body {
     .dashboard {
         grid-template-columns: 1fr;
     }
-    .header {
-        text-align: center;
-    }
 }
 
 /* Estilo dos Blocos (Cards) */
@@ -75,33 +72,53 @@ body {
     justify-content: space-between;
     cursor: pointer;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
-    /* Transição para a animação de hover */
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    
+    /* Transições para o Hover e Animação de Entrada */
+    transition: transform 0.4s ease-out, box-shadow 0.4s ease-out, background-color 0.4s ease-out;
+    
     /* Estilos iniciais para a animação de entrada JS */
     opacity: 0;
     transform: translateY(20px);
 }
 
-/* Estilo do Card ao Passar o Mouse (Animação de Hover) */
+/* --- ANIMAÇÃO PRINCIPAL AO PASSAR O CURSOR (HOVER) --- */
 .card:hover {
-    transform: translateY(-5px) scale(1.02); /* Leve levantamento e aumento */
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7);
+    /* 1. Expansão e Leve Levantamento */
+    transform: scale(1.05) translateY(-5px); 
+    
+    /* 2. Animação Extra: Brilho na Sombra */
+    box-shadow: 0 10px 30px rgba(0, 255, 200, 0.8); /* Brilho verde-azulado */
+    
+    /* 3. Animação Extra: Mudança de Cor (sutil) */
+    background-color: #00e0b5; 
 }
+
+/* Estilo dos Símbolos de Texto (Ícones) */
+.icon-symbol {
+    font-size: 3em; /* Tamanho do símbolo */
+    margin-bottom: 10px;
+    /* Adiciona uma transição para a rotação */
+    transition: transform 0.4s ease;
+}
+
+/* --- ANIMAÇÃO EXTRA NO ÍCONE AO HOVER --- */
+.card:hover .icon-symbol {
+    animation: rotate3d 1s ease-out; /* Aplica a animação de rotação */
+}
+
+/* Definição da Animação de Rotação (3D) */
+@keyframes rotate3d {
+    0% { transform: perspective(400px) rotateY(0deg); }
+    50% { transform: perspective(400px) rotateY(180deg); }
+    100% { transform: perspective(400px) rotateY(360deg); }
+}
+
 
 .content {
-    flex-grow: 1; /* Permite que o conteúdo ocupe o espaço central */
+    flex-grow: 1;
     display: flex;
     flex-direction: column;
-    justify-content: flex-end; /* Alinha o conteúdo ao final do card, como na imagem */
-}
-
-.content img {
-    width: 60px;
-    height: 60px;
-    margin-bottom: 10px;
-    background-color: rgba(255, 255, 255, 0.2); /* Fundo sutil para o "ícone" */
-    border-radius: 8px;
-    padding: 5px;
+    justify-content: flex-end; 
 }
 
 .content h2 {
@@ -124,16 +141,18 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
+    transition: transform 0.3s ease;
 }
+
+/* Animação extra no + ao hover */
+.card:hover .icon-add {
+    transform: rotate(180deg) scale(1.2);
+}
+
 
 /* Animação de entrada via JavaScript (classe 'is-visible') */
 .card.is-visible {
     opacity: 1;
     transform: translateY(0);
     transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-}
-
-/* Ajustes de layout para simular a imagem onde alguns cards são maiores (opcional) */
-.card-manutencao, .card-noticias {
-    grid-column: span 1; /* Ocupa 1 coluna */
 }

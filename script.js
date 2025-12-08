@@ -11,8 +11,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     /**
      * Callback chamado quando a visibilidade de um elemento muda.
-     * @param {IntersectionObserverEntry[]} entries - Array de entradas observadas.
-     * @param {IntersectionObserver} observer - O objeto observer.
      */
     const observerCallback = (entries, observer) => {
         entries.forEach(entry => {
@@ -33,9 +31,9 @@ document.addEventListener('DOMContentLoaded', () => {
     cards.forEach(card => {
         observer.observe(card);
 
-        // Adiciona um listener simples para interação do clique (opcional)
+        // Listener simples para interação do clique (opcional)
         card.addEventListener('click', () => {
-            alert(`Você clicou em "${card.querySelector('h2').textContent}"!`);
+            alert(`Você acessou o conteúdo de "${card.querySelector('h2').textContent}"!`);
         });
     });
 });
