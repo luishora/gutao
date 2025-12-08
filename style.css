@@ -1,7 +1,7 @@
 /* Variáveis de Cores */
 :root {
     --dark-bg: #1a1a1a;
-    --green-card: #00bfa5; /* Verde Menta / Teal */
+    --green-card: #00bfa5; 
     --light-text: #ffffff;
     --header-color: #f0f0f0;
 }
@@ -42,23 +42,15 @@ body {
     padding-bottom: 40px;
 }
 
-/* Responsividade */
+/* Media Queries (Responsividade) - Mantidas */
 @media (max-width: 1024px) {
-    .dashboard {
-        grid-template-columns: repeat(3, 1fr);
-    }
+    .dashboard { grid-template-columns: repeat(3, 1fr); }
 }
-
 @media (max-width: 768px) {
-    .dashboard {
-        grid-template-columns: repeat(2, 1fr);
-    }
+    .dashboard { grid-template-columns: repeat(2, 1fr); }
 }
-
 @media (max-width: 480px) {
-    .dashboard {
-        grid-template-columns: 1fr;
-    }
+    .dashboard { grid-template-columns: 1fr; }
 }
 
 /* Estilo dos Blocos (Cards) */
@@ -93,10 +85,11 @@ body {
     background-color: #00e0b5; 
 }
 
-/* Estilo dos Símbolos de Texto (Ícones) */
+/* Estilo dos Símbolos de Texto (Emojis/Ícones) */
 .icon-symbol {
-    font-size: 3em; /* Tamanho do símbolo */
+    font-size: 4em; /* Tamanho do emoji maior para destaque */
     margin-bottom: 10px;
+    line-height: 1; /* Garante que o emoji não ocupe espaço extra */
     /* Adiciona uma transição para a rotação */
     transition: transform 0.4s ease;
 }
@@ -112,7 +105,6 @@ body {
     50% { transform: perspective(400px) rotateY(180deg); }
     100% { transform: perspective(400px) rotateY(360deg); }
 }
-
 
 .content {
     flex-grow: 1;
